@@ -51,6 +51,7 @@ import org.springframework.web.socket.adapter.AbstractWebSocketSession;
  * @author Rossen Stoyanchev
  * @author Brian Clozel
  * @author Juergen Hoeller
+ * @author xeroman.k
  * @since 4.0
  */
 public class JettyWebSocketSession extends AbstractWebSocketSession<Session> {
@@ -205,7 +206,7 @@ public class JettyWebSocketSession extends AbstractWebSocketSession<Session> {
 
 	@Override
 	protected void sendBinaryMessage(BinaryMessage message) throws IOException {
-		useSession((session, callback) -> session.sendBinary(message.getPayload(), callback));
+		useSession((session, callback) -> session.sendBinary(message.getPayload().asReadOnlyBuffer(), callback));
 	}
 
 	@Override

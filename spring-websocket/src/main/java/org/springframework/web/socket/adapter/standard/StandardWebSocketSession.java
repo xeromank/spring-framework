@@ -47,6 +47,7 @@ import org.springframework.web.socket.adapter.AbstractWebSocketSession;
  * A {@link WebSocketSession} for use with the standard WebSocket for Java API.
  *
  * @author Rossen Stoyanchev
+ * @author xeroman.k
  * @since 4.0
  */
 public class StandardWebSocketSession extends AbstractWebSocketSession<Session> {
@@ -208,7 +209,7 @@ public class StandardWebSocketSession extends AbstractWebSocketSession<Session> 
 
 	@Override
 	protected void sendBinaryMessage(BinaryMessage message) throws IOException {
-		getNativeSession().getBasicRemote().sendBinary(message.getPayload(), message.isLast());
+		getNativeSession().getBasicRemote().sendBinary(message.getPayload().asReadOnlyBuffer(), message.isLast());
 	}
 
 	@Override
